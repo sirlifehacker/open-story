@@ -1,0 +1,111 @@
+<div class="app stage" id="app">
+  <header class="top">
+    <div class="top-l">
+      <div class="brand" id="brand">
+        <svg class="mark" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="1" width="32" height="20" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6" y="6.4" width="22" height="9.2" fill="currentColor"/></svg>
+        <h1>Open Story</h1>
+      </div>
+      <button class="pill line sm loc" id="locBtn" type="button" aria-expanded="false" aria-controls="locPop" aria-label="Change location"><span id="locName">Cinema hall</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="pill line sm" id="toStage" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Stage</button>
+    </div>
+    <nav class="tabs" id="shotTabs" aria-label="Shots"></nav>
+    <div class="top-r"><button class="round" id="menuBtn" type="button" aria-label="More" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg></button></div>
+  </header>
+
+  <main class="view" id="view">
+    <div class="vf" id="vf">
+      <canvas id="gl" aria-label="The hall. From above while you block the scene, then through the lens."></canvas>
+      <div class="osd" id="osd">
+        <span class="crn a"></span><span class="crn b"></span><span class="crn c"></span><span class="crn d"></span>
+        <div class="ov tl"><span class="rec" id="rec"></span><span id="ovShot">1B</span><span id="ovState">STBY</span></div>
+        <div class="ov tr"><span id="ovTc">01:00:00:00</span></div>
+        <div class="ov bl"><b id="ovFocal">75</b><i>mm</i><b id="ovT">T2.3</b><i></i><b id="ovFocus">3.04</b><i>m</i><em id="ovSize">MCU</em></div>
+        <span id="ovBody" hidden></span><span id="ovExp" hidden></span>
+        <div class="reticle" id="reticle"></div>
+        <div class="hint gone" id="hint">Drag to look around. Tap anything to focus on it.</div>
+      </div>
+      <div class="stage" id="stage">
+        <svg id="stageSvg" aria-hidden="true"></svg>
+        <div id="toks"></div>
+      </div>
+      <div class="nogl" id="nogl" hidden>The hall needs WebGL, which this browser has turned off. The prompt and the settings still work.</div>
+      <div class="loading" id="loading">Loading</div>
+    </div>
+    <p class="coach" id="coach">Drag anyone, or the camera. Then enter the scene.</p>
+    <div class="ctx" id="ctx" role="group" aria-label="Selected on the stage"></div>
+    <button class="tick" id="tick" type="button" aria-label="Open the prompt"><b id="capTag"></b><span id="capTxt"></span></button>
+
+    <div class="pop tl places" id="locPop" hidden role="menu" aria-label="Location"></div>
+    <div class="pop" id="addPop" hidden role="menu" aria-label="Add to the stage">
+      <button type="button" role="menuitem" data-add="person"><b>Person</b><span>Standing</span></button>
+      <button type="button" role="menuitem" data-add="tube"><b>Tube light</b><span>Lights whatever is near it</span></button>
+      <button type="button" role="menuitem" data-add="case"><b>Flight case</b><span>A road case on the floor</span></button>
+      <button type="button" role="menuitem" data-add="rope"><b>Rope barrier</b><span>Two posts and a velvet rope</span></button>
+      <button type="button" role="menuitem" data-add="camera"><b>Camera</b><span>Another shot of the same scene</span></button>
+    </div>
+
+    <div class="pop right" id="menu" hidden aria-label="More">
+      <label class="field"><span>Project</span><input id="projName" type="text" maxlength="60" autocomplete="off"></label>
+      <button type="button" id="reportBtn"><b>Camera report</b><span>Every shot on one sheet</span></button>
+      <button type="button" id="copyJson"><b>Copy settings</b><span>Positions, lenses and prompts</span></button>
+      <button type="button" id="sndBtn" aria-pressed="true"><b>Clicks</b><span id="sndState">On</span></button>
+      <button type="button" id="resetBtn"><b>Start over</b><span>Back to the example scene</span></button>
+      <p class="about">The hall was modelled in Blender and its light was path-traced once and stored in the model. The people are photo cut-outs relit by the hall. Camera and lens figures are approximations for planning a shot.</p>
+    </div>
+
+    <aside class="drawer" id="prompt" aria-label="The prompt" inert>
+      <div class="dr-head"><h2>Prompt</h2><span id="count"></span><button class="round sm" id="promptClose" type="button" aria-label="Close the prompt"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+      <div class="dr-body">
+        <label class="lab" for="scene">What happens in this shot</label>
+        <textarea id="scene" spellcheck="true"></textarea>
+        <div class="sceneRow"><span id="sceneNote">Your words. The rig writes the rest.</span><button class="textbtn" id="devBtn" type="button" hidden>Develop with Claude</button></div>
+        <div class="segs" id="segs" aria-live="off"></div>
+      </div>
+      <div class="dr-foot"><button class="pill prim" id="copyBtn" type="button">Copy prompt</button><button class="textbtn" id="copyAll" type="button">Copy all shots</button></div>
+      <textarea id="copyOut" hidden readonly aria-label="Text to copy"></textarea>
+    </aside>
+  </main>
+
+  <section class="tray" id="tray" aria-label="Tool options">
+    <div class="tray-clip"><div class="tray-in">
+      <div class="tray-head"><p id="trayHint"></p><div class="segc" id="trayTabs" role="tablist"></div></div>
+      <div id="pbody"></div>
+      <div class="lens" id="lensPane" hidden>
+        <div class="barrel">
+          <div class="ringrow tall"><canvas class="ring" id="ringFocus" tabindex="0" role="slider" aria-label="Focus distance"></canvas><span class="rl">Focus</span><span class="rv" id="rvFocus"></span></div>
+          <div class="witness"></div>
+          <div class="ringrow"><canvas class="ring" id="ringIris" tabindex="0" role="slider" aria-label="Aperture, T-stop"></canvas><span class="rl">Aperture</span><span class="rv" id="rvIris"></span></div>
+          <div class="witness"></div>
+          <div class="ringrow"><canvas class="ring" id="ringFocal" tabindex="0" role="slider" aria-label="Focal length"></canvas><span class="rl" id="rlFocal">Focal</span><span class="rv" id="rvFocal"></span></div>
+          <p class="plate" id="nameplate"></p>
+        </div>
+        <div class="lens-side">
+          <div class="grp"><h3>Focus on</h3><div class="row" id="focusRow"></div></div>
+          <div class="grp"><h3>Character <output id="ampOut" for="amp"></output></h3><input type="range" id="amp" min="1" max="2.5" step="0.05" aria-label="Lens character, from true optics to exaggerated"></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <footer class="dock" id="dock">
+    <div class="dock-l">
+      <button class="pill line" id="addBtn" type="button" aria-expanded="false" aria-controls="addPop"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Add</button>
+      <nav class="tools" id="tools" aria-label="Tools"><span class="ind" id="toolInd"></span></nav>
+    </div>
+    <div class="dock-r">
+      <button class="pill line" id="promptBtn" type="button" aria-expanded="false" aria-controls="prompt">Prompt</button>
+      <button class="pill prim" id="enterBtn" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="6" r="1.6"/></svg>Enter scene</button>
+    </div>
+  </footer>
+
+  <div class="modal" id="reportModal" hidden>
+    <section class="report" role="dialog" aria-label="Camera report">
+      <div class="repHead"><h2>Camera report</h2><span id="repDate"></span></div>
+      <div class="fields" id="repFields"></div>
+      <div class="repScroll"><table class="repT"><thead><tr><th>Shot</th><th>Lens</th><th>T</th><th>Focus</th><th>Height</th><th>Size</th><th>Move</th></tr></thead><tbody id="repRows"></tbody></table></div>
+      <div class="repBtns"><button id="copyShot" type="button">Copy this shot</button><button id="repClose" type="button">Close</button></div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>

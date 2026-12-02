@@ -1,0 +1,28 @@
+{
+  "mara": {
+    "label": "Mara",
+    "desc": "the woman in the black halter top",
+    "intro": "a woman in a black halter top",
+    "height": 1.69,
+    "side": 1,
+    "tint": "#8a8f96",
+    "sheet": "mara2",
+    "sit": {
+      "sheet": "mara-sit",
+      "height": 1.32,
+      "side": -1,
+      "flip": [
+        2
+      ]
+    }
+  },
+  "don": {
+    "label": "Don",
+    "desc": "the man in the midnight-blue tuxedo",
+    "intro": "a man in a midnight-blue tuxedo",
+    "height": 1.83,
+    "side": -1,
+    "tint": "#1b2440",
+    "sheet": "don"
+  }
+}

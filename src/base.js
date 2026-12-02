@@ -1,0 +1,10 @@
+const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const kOf=n=>2*Math.log2(n);
+const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css=getComputedStyle(document.documentElement);
+const tok=(n,f)=>(css.getPropertyValue(n)||'').trim()||f;
+const COL={eng:tok('--engrave','#e9e5db'),amber:tok('--amber','#f0a43a'),index:tok('--index','#e2452f'),coat:tok('--coat','#73cbc5'),dim:tok('--dim','#92959c'),line:tok('--line','#34373c')};
+const F_ENG='"Barlow Condensed","Arial Narrow",sans-serif', F_MONO='"IBM Plex Mono",Menlo,monospace';

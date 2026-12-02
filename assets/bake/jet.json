@@ -1,0 +1,481 @@
+{
+ "v": 2,
+ "id": "jet",
+ "bmin": [
+  -1.2553232908248901,
+  -0.009999999776482582,
+  -5.238000392913818
+ ],
+ "bmax": [
+  1.2553232908248901,
+  1.9900000095367432,
+  5.210000038146973
+ ],
+ "scaleA": 3.5332212448120117,
+ "scaleB": 5.343788146972656,
+ "chunks": [
+  {
+   "mat": "shell",
+   "nv": 14526,
+   "ni": 83964,
+   "pos": 0,
+   "nrm": 87156,
+   "ca": 130736,
+   "cb": 217892,
+   "idx": 305048,
+   "idx32": false
+  },
+  {
+   "mat": "carpet",
+   "nv": 4379,
+   "ni": 25200,
+   "pos": 472976,
+   "nrm": 499252,
+   "ca": 512392,
+   "cb": 538668,
+   "idx": 564944,
+   "idx32": false
+  },
+  {
+   "mat": "em_window",
+   "nv": 656,
+   "ni": 1920,
+   "pos": 615344,
+   "nrm": 619280,
+   "ca": 621248,
+   "cb": 625184,
+   "idx": 629120,
+   "idx32": false
+  },
+  {
+   "mat": "wood",
+   "nv": 3256,
+   "ni": 15192,
+   "pos": 632960,
+   "nrm": 652496,
+   "ca": 662264,
+   "cb": 681800,
+   "idx": 701336,
+   "idx32": false
+  },
+  {
+   "mat": "metal",
+   "nv": 3328,
+   "ni": 11136,
+   "pos": 731720,
+   "nrm": 751688,
+   "ca": 761672,
+   "cb": 781640,
+   "idx": 801608,
+   "idx32": false
+  },
+  {
+   "mat": "em_exit",
+   "nv": 24,
+   "ni": 36,
+   "pos": 823880,
+   "nrm": 824024,
+   "ca": 824096,
+   "cb": 824240,
+   "idx": 824384,
+   "idx32": false
+  },
+  {
+   "mat": "leather",
+   "nv": 28020,
+   "ni": 155376,
+   "pos": 824456,
+   "nrm": 992576,
+   "ca": 1076636,
+   "cb": 1244756,
+   "idx": 1412876,
+   "idx32": false
+  },
+  {
+   "mat": "cloth",
+   "nv": 982,
+   "ni": 5574,
+   "pos": 1723628,
+   "nrm": 1729520,
+   "ca": 1732468,
+   "cb": 1738360,
+   "idx": 1744252,
+   "idx32": false
+  },
+  {
+   "mat": "glass",
+   "nv": 448,
+   "ni": 2184,
+   "pos": 1755400,
+   "nrm": 1758088,
+   "ca": 1759432,
+   "cb": 1762120,
+   "idx": 1764808,
+   "idx32": false
+  },
+  {
+   "mat": "flower_a",
+   "nv": 336,
+   "ni": 1920,
+   "pos": 1769176,
+   "nrm": 1771192,
+   "ca": 1772200,
+   "cb": 1774216,
+   "idx": 1776232,
+   "idx32": false
+  },
+  {
+   "mat": "flower_b",
+   "nv": 168,
+   "ni": 960,
+   "pos": 1780072,
+   "nrm": 1781080,
+   "ca": 1781584,
+   "cb": 1782592,
+   "idx": 1783600,
+   "idx32": false
+  },
+  {
+   "mat": "stem",
+   "nv": 744,
+   "ni": 2550,
+   "pos": 1785520,
+   "nrm": 1789984,
+   "ca": 1792216,
+   "cb": 1796680,
+   "idx": 1801144,
+   "idx32": false
+  },
+  {
+   "mat": "em_strip",
+   "nv": 48,
+   "ni": 72,
+   "pos": 1806244,
+   "nrm": 1806532,
+   "ca": 1806676,
+   "cb": 1806964,
+   "idx": 1807252,
+   "idx32": false
+  },
+  {
+   "mat": "em_read",
+   "nv": 72,
+   "ni": 180,
+   "pos": 1807396,
+   "nrm": 1807828,
+   "ca": 1808044,
+   "cb": 1808476,
+   "idx": 1808908,
+   "idx32": false
+  }
+ ],
+ "mats": {
+  "leather": {
+   "tex": "tex-leather.jpg",
+   "tile": 2.0,
+   "desat": 0.0,
+   "target": [
+    0.6,
+    0.54,
+    0.45
+   ],
+   "sheen": 0.25,
+   "gloss": 0.2
+  },
+  "shell": {
+   "tex": "tex-leather.jpg",
+   "tile": 2.0,
+   "desat": 1.0,
+   "target": [
+    0.66,
+    0.62,
+    0.54
+   ],
+   "sheen": 0.2,
+   "gloss": 0.12
+  },
+  "wood": {
+   "tex": "tex-wood.jpg",
+   "tile": 0.83,
+   "desat": 0.3,
+   "target": [
+    0.05,
+    0.035,
+    0.028
+   ],
+   "gloss": 0.5,
+   "env": 0.25
+  },
+  "carpet": {
+   "tex": "tex-fabric.jpg",
+   "tile": 2.5,
+   "desat": 1.0,
+   "target": [
+    0.235,
+    0.21,
+    0.185
+   ],
+   "sheen": 0.3,
+   "gloss": 0
+  },
+  "cloth": {
+   "tex": "tex-fabric.jpg",
+   "tile": 2.5,
+   "desat": 1.0,
+   "target": [
+    0.8,
+    0.79,
+    0.76
+   ],
+   "sheen": 0.15,
+   "gloss": 0.05
+  },
+  "metal": {
+   "target": [
+    0.5,
+    0.46,
+    0.4
+   ],
+   "gloss": 0.9,
+   "env": 0.6
+  },
+  "glass": {
+   "target": [
+    0.5,
+    0.58,
+    0.58
+   ],
+   "gloss": 1,
+   "env": 0.7
+  },
+  "flower_a": {
+   "target": [
+    0.8,
+    0.2,
+    0.3
+   ],
+   "sheen": 0.3
+  },
+  "flower_b": {
+   "target": [
+    0.88,
+    0.84,
+    0.72
+   ],
+   "sheen": 0.3
+  },
+  "stem": {
+   "target": [
+    0.07,
+    0.2,
+    0.06
+   ]
+  },
+  "em_window": {
+   "emit": [
+    7.4,
+    7.7,
+    8.0
+   ],
+   "rad": 0.18,
+   "layer": "B"
+  },
+  "em_strip": {
+   "emit": [
+    8.0,
+    6.4,
+    4.5
+   ],
+   "rad": 0.011,
+   "layer": "A"
+  },
+  "em_read": {
+   "emit": [
+    9.0,
+    7.4,
+    5.2
+   ],
+   "rad": 0.028,
+   "layer": "A"
+  },
+  "em_exit": {
+   "emit": [
+    0.5,
+    3.2,
+    1.2
+   ],
+   "rad": 0.04,
+   "layer": "A"
+  }
+ },
+ "meta": {
+  "name": "Private jet",
+  "bounds": {
+   "x0": -0.95,
+   "x1": 0.95,
+   "z0": -5.0,
+   "z1": 5.0
+  },
+  "ceil": 1.9,
+  "solids": [
+   {
+    "x0": -0.93,
+    "z0": -3.82,
+    "x1": -0.31,
+    "z1": -3.02,
+    "h": 1.17,
+    "label": "seat"
+   },
+   {
+    "x0": -0.93,
+    "z0": -1.78,
+    "x1": -0.31,
+    "z1": -0.98,
+    "h": 1.17,
+    "label": "seat"
+   },
+   {
+    "x0": -0.93,
+    "z0": 0.82,
+    "x1": -0.31,
+    "z1": 1.62,
+    "h": 1.17,
+    "label": "seat"
+   },
+   {
+    "x0": -0.93,
+    "z0": 2.62,
+    "x1": -0.31,
+    "z1": 3.42,
+    "h": 1.17,
+    "label": "seat"
+   },
+   {
+    "x0": 0.31,
+    "z0": -3.82,
+    "x1": 0.93,
+    "z1": -3.02,
+    "h": 1.17,
+    "label": "seat"
+   },
+   {
+    "x0": 0.31,
+    "z0": -1.78,
+    "x1": 0.93,
+    "z1": -0.98,
+    "h": 1.17,
+    "label": "seat"
+   },
+   {
+    "x0": -0.95,
+    "z0": -2.835,
+    "x1": -0.31,
+    "z1": -1.965,
+    "h": 0.73,
+    "label": "table"
+   },
+   {
+    "x0": 0.69,
+    "z0": 0.4,
+    "x1": 0.95,
+    "z1": 3.4,
+    "h": 0.78,
+    "label": "credenza"
+   }
+  ],
+  "lines": [],
+  "labels": [
+   {
+    "x": 0,
+    "z": -5.3,
+    "text": "COCKPIT"
+   },
+   {
+    "x": 0,
+    "z": 5.3,
+    "text": "AFT"
+   }
+  ],
+  "zones": [
+   {
+    "x0": -0.95,
+    "z0": -5.0,
+    "x1": 0.95,
+    "z1": -3.9,
+    "text": "in the aisle near the cockpit door"
+   },
+   {
+    "x0": -0.95,
+    "z0": -3.9,
+    "x1": 0.95,
+    "z1": -2.9,
+    "text": "in the aisle between the front pair of seats"
+   },
+   {
+    "x0": -0.95,
+    "z0": -2.9,
+    "x1": 0.95,
+    "z1": -1.9,
+    "text": "in the aisle beside the table"
+   },
+   {
+    "x0": -0.95,
+    "z0": -1.9,
+    "x1": 0.95,
+    "z1": -0.9,
+    "text": "in the aisle between the second pair of seats"
+   },
+   {
+    "x0": -0.95,
+    "z0": -0.9,
+    "x1": 0.95,
+    "z1": 0.4,
+    "text": "in the aisle in the middle of the cabin"
+   },
+   {
+    "x0": -0.95,
+    "z0": 0.4,
+    "x1": 0.95,
+    "z1": 3.4,
+    "text": "in the aisle by the credenza"
+   },
+   {
+    "x0": -0.95,
+    "z0": 3.4,
+    "x1": 0.95,
+    "z1": 5.0,
+    "text": "at the back of the cabin"
+   }
+  ],
+  "fallback": "in the aisle of the cabin",
+  "set_text": "The cabin of a large private jet: cream leather executive seats along a carpeted aisle, dark walnut bulkheads and credenza, a table under a white cloth, and soft daylight through a row of oval windows.",
+  "turn": true
+ },
+ "probes": {
+  "xs": [
+   -0.25,
+   0.25
+  ],
+  "ys": [
+   0.3,
+   1.1,
+   1.75
+  ],
+  "zs": [
+   4.6,
+   3.578,
+   2.556,
+   1.533,
+   0.511,
+   -0.511,
+   -1.533,
+   -2.556,
+   -3.578,
+   -4.6
+  ],
+  "a": 1809268,
+  "b": 1813588
+ },
+ "nbulbs": 23,
+ "nstrips": 2
+}
